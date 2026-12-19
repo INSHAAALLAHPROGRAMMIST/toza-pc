@@ -65,8 +65,11 @@ def main(argv=None, out=print):
         out(f"Jami bo'shatildi: {fmt_size(freed)}. Jurnal: {log_path()}")
         return 0
 
-    from .gui import main as gui_main  # tkinter faqat oyna kerak bo'lganda yuklanadi
-
+    try:
+        from .gui import main as gui_main  # tkinter faqat oyna kerak bo'lganda yuklanadi
+    except ImportError:
+        out("Oyna uchun tkinter kerak (masalan: sudo apt install python3-tk). Buyruq qatori: tozalinux --list")
+        return 2
     return gui_main()
 
 

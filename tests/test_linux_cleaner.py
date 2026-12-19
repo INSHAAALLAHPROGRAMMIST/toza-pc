@@ -263,6 +263,12 @@ def test_cli_unknown_key_and_admin_skip(monkeypatch):
 
 # ---------- oyna ----------
 
+def test_missing_tkinter_gives_short_hint(monkeypatch):
+    monkeypatch.setitem(sys.modules, "tozalinux.gui", None)  # import ImportError beradi
+    code, text = run([])
+    assert code == 2 and "python3-tk" in text and "Traceback" not in text
+
+
 def test_window_scans_and_cleans(home, tmp_path, monkeypatch):
     tk = pytest.importorskip("tkinter")
     from tozalinux import gui
