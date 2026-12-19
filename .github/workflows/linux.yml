@@ -1,0 +1,63 @@
+name: TozaLinux
+
+on:
+  push:
+    branches: [main]
+    paths: ["tozalinux/**", "tests/test_linux_*.py", "build_pyz.py", ".github/workflows/linux.yml"]
+    tags: ["v*-linux"]
+  pull_request:
+    paths: ["tozalinux/**", "tests/test_linux_*.py", "build_pyz.py"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Tk va virtual ekran
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb
+      - run: pip install pytest
+      # Windows sinovlari (tests/test_logic.py va h.k.) bu yerda ishlamaydi: faqat Linux sinovlari.
+      - name: Sinovlar (haqiqiy Linux, virtual ekranda oyna bilan)
+        run: |
+          python -c "import tkinter" || echo "::warning::tkinter yo'q: oyna sinovi o'tkazib yuboriladi"
+          xvfb-run -a python -m pytest -q -rs tests/test_linux_cleaner.py
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python build_pyz.py
+      - name: Yig'ilgan faylni ishga tushirib ko'rish
+        run: |
+          python dist/tozalinux.pyz --version
+          python dist/tozalinux.pyz --list
+          HOME="$(mktemp -d)" python dist/tozalinux.pyz --scan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tozalinux
+          path: dist/tozalinux.pyz*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && endsWith(github.ref_name, '-linux')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tozalinux
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" tozalinux.pyz tozalinux.pyz.sha256 --repo "${{ github.repository }}" --title "TozaLinux ${{ github.ref_name }}" --notes "Linux uchun tozalagich. python3 tozalinux.pyz (oyna uchun python3-tk kerak)." --prerelease

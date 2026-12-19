@@ -60,6 +60,30 @@ python -m tozapc
 
 `build_exe.bat` ni ikki marta bosing. U sinovlarni ishga tushiradi, so'ng PyInstaller bilan `dist\TozaPC.exe` va uning `.sha256` faylini tayyorlaydi. Python o'rnatilgan va PATH ga qo'shilgan bo'lishi kerak.
 
+## TozaLinux: Linux uchun
+
+Shu repoda Linux uchun alohida `tozalinux/` paketi bor. U Windows kodiga (`tozapc/`) bog'liq emas, chunki Windows'dagi reestr, avtoyuklanish va dasturlar bo'limlari Linux'da boshqacha. Hozircha faqat tozalash bor, o'sha xavfsizlik qoidalari bilan: faqat ro'yxatdagi joylarga tegiladi, havola (symlink) papkalarga va boshqa diskka kirilmaydi, har o'chirishdan oldin yo'l tekshiriladi.
+
+| Tur | Joy | Izoh |
+|---|---|---|
+| Vaqtinchalik fayllar | `/tmp` | faqat o'zingizniki va kamida 1 kun oldingi |
+| Eskizlar, shader, pip keshi | `~/.cache/...` | |
+| Chrome, Chromium, Brave, Edge, Firefox keshi | `~/.cache/...`, snap va flatpak | faqat kesh |
+| Korzina | `~/.local/share/Trash` | standart o'chiq |
+| APT paketlari, core dump | `/var/cache/apt/archives`, `/var/lib/systemd/coredump` | root kerak |
+
+```bash
+python3 tozalinux.pyz --list          # turlar
+python3 tozalinux.pyz --scan          # hajmini hisoblash, hech narsa o'chmaydi
+python3 tozalinux.pyz --clean         # tasdiq so'rab tozalash
+sudo python3 tozalinux.pyz --clean apt coredump --yes
+python3 tozalinux.pyz                 # oyna (python3-tk kerak)
+```
+
+`tozalinux.pyz` ni Releases sahifasidan (`v...-linux` teglari) yuklang yoki o'zingiz yig'ing: `python build_pyz.py`. Jurnal: `~/.local/state/tozalinux/tozalinux.log`. Linux sinovlari GitHub Actions'da Ubuntu'da ishlaydi (`.github/workflows/linux.yml`).
+
+Holat: 0.1.0, dastlabki variant. Oyna haqiqiy ish stolida (GNOME, KDE) hali qo'lda sinalmagan.
+
 ## Kod tuzilishi
 
 Mantiq oynadan mustaqil, oyna esa faqat mantiqni chaqiradi. Shuning uchun har qismni alohida o'qish va sinash mumkin.
@@ -74,9 +98,11 @@ tozapc/
   programs.py    O'rnatilgan dasturlar ro'yxati
   regscan.py     Eskirgan reestr yozuvlarini topish va zaxira bilan tuzatish
   ui/            Tkinter oynasi: tema, animatsiya, vidjetlar, har sahifa alohida fayl
-tests/           Oynasiz mantiq sinovlari (pytest)
+tozalinux/       Linux versiyasi (tozapc'ga bog'liq emas): safety, cleaner, categories, cli, gui
+tests/           Oynasiz mantiq sinovlari (pytest); test_linux_*.py Linux uchun
 packaging/       EXE ga yoziladigan versiya ma'lumoti
 build_exe.bat    EXE yig'ish
+build_pyz.py     Linux uchun tozalinux.pyz yig'ish
 ```
 
 Sinovlar (`python -m pytest`) reestrga yoki fayllarga yozmaydi: ular faqat sof funksiyalar va vaqtinchalik papka bilan ishlaydi. O'chirish amallarining o'zi (haqiqiy tizimga tegadigani) avtomatik sinovga kiritilmagan; ular qo'lda va tasdiq bilan ishlatiladi. Dastur Windows 10 va Python 3.14 da sinalgan.
