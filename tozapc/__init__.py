@@ -15,4 +15,4 @@ oyna (ui/) faqat shu mantiqni chaqiradi.
 """
 
 APP_NAME = "TozaPC"
-VERSION = "2.2.0"
+VERSION = "2.2.1"

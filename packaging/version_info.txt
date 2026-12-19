@@ -2,8 +2,8 @@
 # PyInstaller --version-file uchun: EXE xossalaridagi "Tafsilotlar" yorlig'i.
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(2, 2, 0, 0),
-    prodvers=(2, 2, 0, 0),
+    filevers=(2, 2, 1, 0),
+    prodvers=(2, 2, 1, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -17,12 +17,12 @@ VSVersionInfo(
         '040904B0',
         [StringStruct('CompanyName', 'INSHAAALLAHPROGRAMMIST'),
          StringStruct('FileDescription', 'TozaPC - reklamasiz Windows tozalagichi'),
-         StringStruct('FileVersion', '2.2.0'),
+         StringStruct('FileVersion', '2.2.1'),
          StringStruct('InternalName', 'TozaPC'),
          StringStruct('LegalCopyright', 'INSHAAALLAHPROGRAMMIST'),
          StringStruct('OriginalFilename', 'TozaPC.exe'),
          StringStruct('ProductName', 'TozaPC'),
-         StringStruct('ProductVersion', '2.2.0')])
+         StringStruct('ProductVersion', '2.2.1')])
     ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]
