@@ -87,7 +87,8 @@ def test_link_to_other_folder_is_not_entered(home, tmp_path):
     write(root / "a.whl")
     link_dir(root / "link", folder)
     cat = cats(home, tmp_path)["pip"]
-    assert scan(cat, str(home)) == 100  # faqat a.whl
+    link_size = os.lstat(root / "link").st_size  # havolaning o'zi ham (o'zi, ortidagisi emas) hisoblanadi
+    assert scan(cat, str(home)) == 100 + link_size  # a.whl va havola; qurbon papka kirmaydi
     clean(cat, str(home))
     assert names(folder) == ["deep\\v2.txt".replace("\\", os.sep), "v1.txt"]  # qurbon papka butun
     assert not (root / "a.whl").exists()
