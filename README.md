@@ -27,6 +27,8 @@ Tozalagich noto'g'ri ishlasa, kompyuterga zarar yetkazishi mumkin, shuning uchun
 - Hech narsa o'z-o'zidan o'chmaydi: har bir amal oldidan nima o'chishi ko'rsatilib, tasdiq so'raladi.
 - Faqat ro'yxatdagi aniq joylarga tegiladi (`tozapc/cleaner.py`dagi `CATEGORIES`). Hujjatlar, parollar va brauzer tarixi tozalanmaydi.
 - Tozalanadigan papka disk ildizi, foydalanuvchi papkasi yoki Windows papkasining o'zi bo'lsa, dastur uni rad etadi (masalan, `TEMP` noto'g'ri sozlangan bo'lsa).
+- Havola papkalarga (junction, symlink va mount point) kirilmaydi va ular o'chirilmaydi, chunki havola ortida boshqa joydagi fayllar turishi mumkin. Tozalanadigan papkaning o'zi havola bo'lsa (masalan, `%TEMP%` junction bo'lsa), tozalash o'tkazib yuboriladi.
+- Har bir faylni o'chirishdan oldin uning haqiqiy yo'li havolalar ochilgandan keyin ham tozalanayotgan papka ichida ekani tekshiriladi.
 - Reestr kaliti o'chirilishidan oldin `.reg` fayliga saqlanadi; zaxira olinmasa, o'sha yozuv o'tkazib yuboriladi.
 - Avtoyuklanishda odatda "o'chirib qo'yish" yetarli: Task Manager bilan bir xil usulda ishlaydi va istalgan payt qaytariladi. Xizmatlar butunlay o'chirilmaydi.
 - Aniq bo'lmagan yozuvlarga tegilmaydi. Tizim va drayver yozuvlari "tegmaslik tavsiya" deb belgilanadi.
