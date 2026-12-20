@@ -7,6 +7,8 @@ TozaLinux Linux uchun reklamasiz tozalagich. Hech narsa o'rnatilmaydi: bitta `to
 - Python 3.10 yoki yangisi (`python3 --version` bilan tekshiring). Ko'p tarqatmalarda u tayyor turadi.
 - Faqat oynali rejim uchun Tk kutubxonasi. Buyruq qatori rejimida kerak emas.
 
+Yangi o'rnatilgan Ubuntu yoki Debian'da (shu jumladan WSL'da) avval `sudo apt update` qiling, aks holda `python3-tk` topilmasligi mumkin.
+
 | Tarqatma | Tk o'rnatish |
 |---|---|
 | Ubuntu, Debian, Mint | `sudo apt install python3-tk` |
