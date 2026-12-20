@@ -84,7 +84,7 @@ python3 tozalinux.pyz                 # oyna (python3-tk kerak)
 
 `tozalinux.pyz` ni Releases sahifasidan (`v...-linux` teglari) yuklang yoki o'zingiz yig'ing: `python build_pyz.py`. Jurnal: `~/.local/state/tozalinux/tozalinux.log`. Linux sinovlari GitHub Actions'da Ubuntu'da ishlaydi (`.github/workflows/linux.yml`).
 
-Batafsil yo'riqnoma: [docs/LINUX.md](docs/LINUX.md). Holat: 0.1.0, dastlabki variant. Oyna haqiqiy ish stolida (GNOME, KDE) hali qo'lda sinalmagan.
+Batafsil yo'riqnoma: [docs/LINUX.md](docs/LINUX.md). Holat: 0.1.1, dastlabki variant. Oyna haqiqiy ish stolida (GNOME, KDE) hali qo'lda sinalmagan.
 
 ## Kod tuzilishi
 

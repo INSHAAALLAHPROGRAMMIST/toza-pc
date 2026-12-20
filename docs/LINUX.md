@@ -125,4 +125,4 @@ Hech narsa o'rnatilmagani uchun `tozalinux.pyz` ni o'chirish kifoya. Jurnalni ha
 
 ## 10. Holat
 
-Versiya 0.1.0 ilk variant. Ubuntu'da avtomatik sinovlardan o'tgan (virtual ekranda oyna bilan), lekin haqiqiy ish stolida (GNOME, KDE) va root huquqidagi turlar qo'lda sinalmagan. Nima ishlamagani haqida repo'ning Issues sahifasiga yozing.
+Versiya 0.1.1 — dastlabki variant. Ubuntu'da avtomatik sinovlardan o'tgan (virtual ekranda oyna bilan), lekin haqiqiy ish stolida (GNOME, KDE) va root huquqidagi turlar qo'lda sinalmagan. Nima ishlamagani haqida repo'ning Issues sahifasiga yozing.
