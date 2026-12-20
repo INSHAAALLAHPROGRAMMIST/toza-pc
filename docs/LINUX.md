@@ -2,6 +2,8 @@
 
 TozaLinux Linux uchun reklamasiz tozalagich. Hech narsa o'rnatilmaydi: bitta `tozalinux.pyz` fayl, uni ishga tushirish kifoya. Internet kerak emas, hech qayerga ma'lumot yuborilmaydi.
 
+![TozaLinux oynasi](ekran-linux.png)
+
 ## 1. Nima kerak
 
 - Python 3.10 yoki yangisi (`python3 --version` bilan tekshiring). Ko'p tarqatmalarda u tayyor turadi.

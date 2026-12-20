@@ -62,6 +62,8 @@ python -m tozapc
 
 ## TozaLinux: Linux uchun
 
+![TozaLinux oynasi](docs/ekran-linux.png)
+
 Shu repoda Linux uchun alohida `tozalinux/` paketi bor. U Windows kodiga (`tozapc/`) bog'liq emas, chunki Windows'dagi reestr, avtoyuklanish va dasturlar bo'limlari Linux'da boshqacha. Hozircha faqat tozalash bor, o'sha xavfsizlik qoidalari bilan: faqat ro'yxatdagi joylarga tegiladi, havola (symlink) papkalarga va boshqa diskka kirilmaydi, har o'chirishdan oldin yo'l tekshiriladi.
 
 | Tur | Joy | Izoh |

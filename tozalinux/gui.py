@@ -13,6 +13,17 @@ from .journal import log_path
 from .util import fmt_size
 
 
+def _box(master, fill, border, tick=None):
+    """18x18 belgilash katagi: rasm fayllarsiz, kodda chiziladi."""
+    img = tk.PhotoImage(master=master, width=24, height=18)
+    img.put(border, to=(0, 0, 18, 18))
+    img.put(fill, to=(2, 2, 16, 16))
+    if tick:
+        for x, y in ((4, 8), (5, 9), (6, 10), (7, 11), (8, 10), (9, 9), (10, 8), (11, 7), (12, 6), (13, 5)):
+            img.put(tick, to=(x, y, x + 1, y + 3))
+    return img
+
+
 class App(tk.Tk):
     def __init__(self, categories=None, home=None):
         super().__init__()
@@ -24,6 +35,7 @@ class App(tk.Tk):
         self.busy = False
         self.events = queue.Queue()
         self.checks, self.size_labels = {}, {}
+        self._style()
 
         ttk.Label(self, text="TozaLinux", font=("TkDefaultFont", 16, "bold")).pack(anchor="w", padx=14, pady=(12, 0))
         note = "Faqat ro'yxatdagi joylar tozalanadi; hujjatlar, parollar va brauzer tarixiga tegilmaydi."
@@ -36,7 +48,8 @@ class App(tk.Tk):
             self.checks[key] = tk.BooleanVar(value=cat.default and not blocked)
             row = ttk.Frame(rows)
             row.pack(fill="x", pady=2)
-            check = ttk.Checkbutton(row, text=cat.name, variable=self.checks[key], command=self.refresh)
+            check = ttk.Checkbutton(row, text=cat.name, variable=self.checks[key], command=self.refresh,
+                                    style="Tick.TCheckbutton")
             check.pack(side="left")
             check.state(["disabled"] if blocked else [])
             self.size_labels[key] = ttk.Label(row, text="root kerak" if blocked else "-", width=12, anchor="e")
@@ -51,6 +64,25 @@ class App(tk.Tk):
         self.status = ttk.Label(self, text="Tayyor.", anchor="w")
         self.status.pack(fill="x", padx=14, pady=(0, 10))
         self.after(100, self._poll)
+
+    def _style(self):
+        """Belgilangan katakda aniq ✓ ko'rinsin: Tk'ning Linux'dagi to'ldirilgan kvadratchasi tushunarsiz."""
+        style = ttk.Style(self)
+        style.theme_use("clam")
+        self.configure(background=style.lookup("TFrame", "background"))
+        self.boxes = (
+            _box(self, "#ffffff", "#7a7f8c"),
+            _box(self, "#0c6e8a", "#0c6e8a", tick="#ffffff"),
+            _box(self, "#e4e4e4", "#bdbdbd"),
+        )
+        off, on, disabled = self.boxes
+        style.element_create("Tick.indicator", "image", off, ("disabled", disabled), ("selected", on))
+        style.layout("Tick.TCheckbutton", [("Checkbutton.padding", {"sticky": "nswe", "children": [
+            ("Tick.indicator", {"side": "left", "sticky": ""}),
+            ("Checkbutton.label", {"side": "left", "sticky": "nswe"}),
+        ]})])
+        style.configure("Tick.TCheckbutton", padding=3)
+        style.configure("TButton", padding=(12, 6))
 
     def selected(self):
         return [c for k, c in self.categories.items() if self.checks[k].get() and not (c.admin and not self.admin)]
