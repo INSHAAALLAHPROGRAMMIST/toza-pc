@@ -2,6 +2,8 @@
 
 **Reklamasiz, internetsiz Windows tozalagichi.** Vaqtinchalik fayllar va brauzer keshini tozalaydi, Windows bilan birga ishga tushadigan keraksiz dasturlarni topadi, eskirgan reestr yozuvlarini zaxira bilan olib tashlaydi va o'rnatilgan dasturlar ro'yxatini ko'rsatadi.
 
+Sahifasi: [asqotar.uz/ilova/toza-pc](https://asqotar.uz/ilova/toza-pc/) · Linux varianti: [asqotar.uz/ilova/toza-linux](https://asqotar.uz/ilova/toza-linux/)
+
 ![TozaPC: Tozalash sahifasi](docs/ekran-tozalash.png)
 
 ## Nega bu dastur bor
